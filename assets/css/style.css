@@ -1,0 +1,105 @@
+/* GOOGLE FONT */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+/* GENERAL STYLES */
+body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #0b3d91, #0a4fa3, #0e6bd8);
+    background-size: 300% 300%;
+    animation: gradientBG 10s ease infinite;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.wrapper {
+    width: 450px;
+}
+
+.header-title {
+    text-align: center;
+    font-size: 26px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 25px;
+    letter-spacing: .5px;
+    text-shadow: 0 3px 8px rgba(0,0,0,0.3);
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+    backdrop-filter: blur(12px);
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.25);
+    animation: fadeIn 0.7s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(15px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.btn-modern {
+    background: #ffffff;
+    color: #0a4fa3;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 10px;
+    transition: 0.2s;
+    border: none;
+}
+
+.btn-modern:hover {
+    background: #0a4fa3;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(0,0,0,0.25);
+}
+
+.footer-link {
+    display: block;
+    margin-top: 18px;
+    text-align: center;
+    font-size: 14px;
+    color: white;
+    text-decoration: none;
+    opacity: 0.9;
+}
+
+.footer-link:hover {
+    text-decoration: underline;
+    opacity: 1;
+}
+
+label {
+    color: white;
+    font-weight: 500;
+}
+
+select {
+    border-radius: 8px !important;
+}
+.category-row {
+    background: #eaeaea;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-top: 2px solid #555 !important;
+    border-bottom: 2px solid #555 !important;
+}
+
+.minutes-label-row td {
+    border: none !important;
+    padding-top: 12px;
+    padding-bottom: 2px;
+    background: transparent !important;
+    font-weight: bold;
+}
