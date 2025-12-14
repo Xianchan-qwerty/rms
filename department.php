@@ -121,7 +121,7 @@ if ($currentCategory !== $s['category']) {
     }
 
     echo "<tr class='category-row'>
-            <td colspan='4'>{$label}</td>
+              <td colspan='4'>{$label}</td>
           </tr>";
 }
 
@@ -153,7 +153,6 @@ if ($currentCategory !== $s['category']) {
 
                             <td>
                                 <?php if (!$record && !$isMinutesLabel): ?>
-                                    <!-- UPLOAD -->
                                     <form action="upload_submission.php" method="post"
                                           enctype="multipart/form-data" class="d-flex gap-2">
                                         <input type="hidden" name="department_id" value="<?= $deptId ?>">
@@ -166,33 +165,32 @@ if ($currentCategory !== $s['category']) {
 
                                 <?php elseif ($record && !$isMinutesLabel): ?>
 
-                                    <!-- VIEW -->
-                                    <a href="<?= $record['file_path']; ?>" target="_blank"
-                                       class="btn btn-sm btn-success mb-1">View</a>
+                                    <div class="d-flex align-items-center flex-wrap gap-2">
 
-                                    <!-- REPLACE -->
-                                    <form action="upload_submission.php" method="post"
-                                          enctype="multipart/form-data" class="d-flex gap-2 mb-1">
-                                        <input type="hidden" name="department_id" value="<?= $deptId ?>">
-                                        <input type="hidden" name="submission_id" value="<?= $s['id'] ?>">
-                                        <input type="hidden" name="dept_code" value="<?= $deptCode ?>">
+                                        <a href="<?= $record['file_path']; ?>" target="_blank"
+                                           class="btn btn-sm btn-success">View</a>
 
-                                        <input type="file" name="file" class="form-control form-control-sm" required>
-                                        <button class="btn btn-sm btn-warning">Replace</button>
-                                    </form>
+                                        <form action="delete_submission.php" method="post"
+                                              onsubmit="return confirm('Delete this file?')"
+                                              class="d-block"> 
+                                            <input type="hidden" name="department_id" value="<?= $deptId ?>">
+                                            <input type="hidden" name="submission_id" value="<?= $s['id'] ?>">
+                                            <input type="hidden" name="dept_code" value="<?= $deptCode ?>">
 
-                                    <!-- DELETE -->
-                                    <form action="delete_submission.php" method="post"
-                                          onsubmit="return confirm('Delete this file?')"
-                                          class="d-inline">
-                                        <input type="hidden" name="department_id" value="<?= $deptId ?>">
-                                        <input type="hidden" name="submission_id" value="<?= $s['id'] ?>">
-                                        <input type="hidden" name="dept_code" value="<?= $deptCode ?>">
+                                            <button class="btn btn-sm btn-danger">Delete</button>
+                                        </form>
+                                        
+                                        <form action="upload_submission.php" method="post"
+                                              enctype="multipart/form-data" class="d-flex gap-2">
+                                            <input type="hidden" name="department_id" value="<?= $deptId ?>">
+                                            <input type="hidden" name="submission_id" value="<?= $s['id'] ?>">
+                                            <input type="hidden" name="dept_code" value="<?= $deptCode ?>">
 
-                                        <button class="btn btn-sm btn-danger">Delete</button>
-                                    </form>
-
-                                <?php endif; ?>
+                                            <input type="file" name="file" class="form-control form-control-sm" required>
+                                            <button class="btn btn-sm btn-warning">Replace</button>
+                                        </form>
+                                        
+                                    </div> <?php endif; ?>
                             </td>
 
                             <td class="status-cell">
